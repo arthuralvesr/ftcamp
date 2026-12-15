@@ -22,8 +22,9 @@ export function scheduleMatches(state:TournamentState,now?:string):TournamentSta
  while(candidates.length){
   let best:{m:Match,courtId:string,at:number,score:number}|undefined;
   for(const m of candidates){
-   const preferred=s.courts.filter(c=>c.priority===(m.kind==='repechage'?'repechage':'main'));
-   for(const court of preferred.length?preferred:s.courts){
+   const preferred=s.courts.filter(c=>c.priority==='main');
+   const available=m.kind==='repechage'?s.courts:preferred.length?preferred:s.courts;
+   for(const court of available){
     let at=base; let guard=0;
     while(getScheduleConflicts(s,m.id,court.id,new Date(at).toISOString(),new Date(reference).toISOString()).length&&guard++<20000)at+=60000;
     if(guard>=20000)continue;

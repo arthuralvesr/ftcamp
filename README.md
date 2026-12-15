@@ -1,18 +1,20 @@
 # Campeonato
 
-Em Partidas, use Iniciar para registrar o início real. O botão muda para Encerrar e abre um modal para revisar o placar ou escolher só a vencedora; a gravação ocorre apenas ao Confirmar. Desistência também pede a identificação da dupla e confirmação antes de eliminar alguém.
+Em Partidas, use Iniciar para registrar o início real. O botão muda para Encerrar e abre um modal para revisar o placar ou escolher só a vencedora; o resultado final é gravado apenas ao Confirmar; os botões −1/+1 atualizam o placar ao vivo automaticamente. Desistência também pede a identificação da dupla e confirmação antes de eliminar alguém.
 
 O desenho do chaveamento inclui confrontos previstos com referências aos jogos de origem. A faixa inferior mostra a repescagem: perdedora do Jogo 1 × perdedora do Jogo 2, seguindo a ordem das partidas. Quando houver quantidade ímpar, o BYE continua priorizando quem recebeu menos classificações automáticas e a simulação pode mudar.
 
 No celular, o portal público usa navegação inferior com Visão geral, Chaveamento e Cronograma; a administração é acessada diretamente por `/admin`. Depois do sorteio inicial, a rodada seguinte intercala vencedoras da chave principal e da repescagem na ordem dos jogos (Jogo 1 × Repescagem 1). BYEs, desistências e decisões manuais podem alterar a previsão; nesses casos ela é sinalizada como provisória.
 
-Resultados são lançados somente em Partidas: placar final, vitória de A/B sem placar ou desistência. O Chaveamento é apenas visual. O agendamento automático usa quadras com prioridade Principal para a chave principal e prioridade Repescagem para repescagens; em Partidas, Quadra e horário permite qualquer troca manual. O padrão é principal nas quadras 1/2 e repescagem na 3.
+Resultados são lançados somente em Partidas: placar final, vitória de A/B sem placar ou desistência. O Chaveamento é apenas visual. O agendamento automático usa quadras com prioridade Principal para a chave principal e prioriza a quadra 3 para repescagens, usando automaticamente outras quadras quando anteciparem a partida; em Partidas, Quadra e horário permite qualquer troca manual. O padrão é principal nas quadras 1/2 e repescagem na 3.
+
+Cada grupo Rodada em Partidas inclui a chave principal e a repescagem da mesma fase. Rodadas concluídas ficam recolhidas.
 
 Em Jogadores, marque as categorias de cada inscrição. A formação manual e o sorteio de duplas usam apenas os inscritos na categoria selecionada. As listas iniciais enviadas para este campeonato são reconhecidas pelo nome e as inscrições são gravadas no Supabase no próximo salvamento, sem duplicar os jogadores.
 
 Para executar: `npm install` e `npm run dev`. Portal público em `/` e administração em `/admin`. Para produção: `npm run build` e `npm start`. Simulação básica: `npx tsx scripts/simulate.ts`.
 
-O padrão é 20 minutos por partida e 20 de descanso. Quando restarem cinco duplas (ou três após exceções), a fase fica bloqueada: escolha os quatro semifinalistas (ou dois finalistas) no Chaveamento. Horários futuros são estimativas; horários fixados manualmente são preservados e podem exigir ajuste após atrasos.
+O padrão é 20 minutos por partida e 20 de descanso. Quando restarem cinco duplas (ou três após exceções), a fase fica bloqueada: escolha os quatro semifinalistas (ou dois finalistas) em Partidas. Horários futuros são estimativas; horários fixados manualmente são preservados e podem exigir ajuste após atrasos.
 
 Sem configuração do Supabase, a aplicação abre uma demonstração editável em memória; os dados desaparecem ao recarregar a página.
 
