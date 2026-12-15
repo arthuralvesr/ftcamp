@@ -1,16 +1,17 @@
 import type { TournamentState, Match, Round, Team } from './types';
+import { orderedQualifiers } from './projections';
 const id = () => crypto.randomUUID();
 const copy = (s:TournamentState):TournamentState => structuredClone(s);
 const done = (m:Match) => m.status === 'completed' || m.status === 'bye';
 function match(r:Round, a:string, b:string|null, kind:Match['kind']):Match {
  return {id:id(),categoryId:r.categoryId,roundId:r.id,roundNumber:r.number,kind,teamAId:a,teamBId:b,status:b?'pending':'bye',scoreA:0,scoreB:0,winnerId:b?null:a,courtId:null,scheduledAt:null,confirmed:false,startedAt:null,endedAt:b?null:new Date().toISOString(),finishReason:null};
 }
-function pairs(s:TournamentState,r:Round,teams:Team[],kind:Match['kind'],manual?:string) {
+function pairs(s:TournamentState,r:Round,teams:Team[],kind:Match['kind'],manual?:string,ordered=false) {
  const shuffle = <T,>(items:T[]):T[] => { const result=[...items]; for(let i=result.length-1;i>0;i--){ const values=new Uint32Array(1); const limit=Math.floor(0x100000000/(i+1))*(i+1); do {crypto.getRandomValues(values);} while(values[0]>=limit); const j=values[0]%(i+1); [result[i],result[j]]=[result[j],result[i]]; } return result; };
  // Keep stronger seeds in opposite halves while drawing the remaining positions.
  const ranked=teams.filter(t=>t.seed!==null).sort((a,b)=>a.seed!-b.seed!);
  const split=Math.ceil(teams.length/2), protectedSeeds=ranked.slice(0,Math.min(split,ranked.length));
- const pool=[...shuffle(protectedSeeds),...shuffle(teams.filter(t=>!protectedSeeds.includes(t)))];
+ const pool=ordered?[...teams]:[...shuffle(protectedSeeds),...shuffle(teams.filter(t=>!protectedSeeds.includes(t)))];
  if(pool.length%2){
   const minBye=Math.min(...pool.map(t=>t.byeCount));
   const eligible=pool.filter(t=>t.byeCount===minBye);
@@ -18,7 +19,7 @@ function pairs(s:TournamentState,r:Round,teams:Team[],kind:Match['kind'],manual?
   if(!chosen) throw new Error('Dupla escolhida para BYE não está disponível.');
   chosen.byeCount++; pool.splice(pool.indexOf(chosen),1); s.matches.push(match(r,chosen.id,null,kind));
  }
- while(pool.length) s.matches.push(match(r,pool.shift()!.id,pool.pop()!.id,kind));
+ while(pool.length) s.matches.push(match(r,pool.shift()!.id,(ordered?pool.shift():pool.pop())!.id,kind));
 }
 export function createRound(state:TournamentState,categoryId:string,manualByeTeamId?:string):TournamentState {
  const s=copy(state); const active=s.teams.filter(t=>t.categoryId===categoryId&&!t.eliminated);
@@ -33,7 +34,9 @@ export function createRound(state:TournamentState,categoryId:string,manualByeTea
  if(active.length===3) r.message='Três duplas não reduzem com repescagem. Selecione duas finalistas manualmente.';
  if(active.length===5) r.message='A repescagem não reduziria as cinco duplas. Selecione manualmente quatro classificadas e avance.';
  s.rounds.push(r); if(r.status==='blocked') return s;
- pairs(s,r,active,r.kind==='qualifying'?'main':r.kind,manualByeTeamId); return s;
+ const ordered=previous?.kind==='qualifying'&&previous.status==='completed';
+ const qualifiers=ordered?orderedQualifiers(s,previous.id):active;
+ pairs(s,r,qualifiers.length===active.length?qualifiers:active,r.kind==='qualifying'?'main':r.kind,manualByeTeamId,ordered); return s;
 }
 export function progressTournament(state:TournamentState,categoryId:string):TournamentState {
  let s=copy(state); const r=s.rounds.filter(x=>x.categoryId===categoryId).sort((a,b)=>b.number-a.number)[0];
