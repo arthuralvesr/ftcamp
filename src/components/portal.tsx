@@ -18,7 +18,7 @@ const uid=()=>crypto.randomUUID();
 export function Portal({admin=false}:{admin?:boolean}) {
  const {state,loading,error,isAdmin,isDemo,save,signIn,signOut}=useTournament();
  const [view,setView]=useState(admin?"Dashboard":"Visão geral"), [cat,setCat]=useState(""),[query,setQuery]=useState(""),[dark,setDark]=useState(true),[notice,setNotice]=useState(""),[names,setNames]=useState(""),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[a,setA]=useState(""),[b,setB]=useState(""),[bye,setBye]=useState(""),[selected,setSelected]=useState<string[]>([]);
- const run=async(fn:()=>TournamentState)=>{try{await save(fn());setNotice("Alterações salvas.")}catch(e){setNotice("Erro: "+(e instanceof Error?e.message:"Não foi possível salvar."))}};
+ const run=async(fn:()=>TournamentState)=>{try{await save(fn());setNotice("Alterações salvas.");return true}catch(e){setNotice("Erro: "+(e instanceof Error?e.message:"Não foi possível salvar."));return false}};
  if(loading||!state)return <div className="empty">Carregando campeonato...</div>;
  const category=cat||state.categories[0]?.id; const matches=state.matches.filter(m=>!category||m.categoryId===category); const teams=state.teams.filter(t=>t.categoryId===category); const team=(id:string|null)=>{const t=state.teams.find(x=>x.id===id);return t?t.playerIds.map(p=>state.players.find(x=>x.id===p)?.name||"Jogador").join(" / "):"A definir"};
  const nav=admin?adminNav:publicNav; const canEdit=isAdmin||isDemo;
