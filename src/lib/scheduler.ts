@@ -1,13 +1,13 @@
 import type { TournamentState, Match } from './types';
-const occupied=(m:Match)=>['scheduled','live','completed'].includes(m.status)&&!!(m.scheduledAt||m.startedAt);
-const time=(m:Match)=>new Date(m.startedAt||m.scheduledAt!).getTime();
+const occupied=(m:Match)=>['scheduled','live','completed'].includes(m.status)&&!!(m.scheduledAt||m.startedAt||m.endedAt);
+const time=(m:Match,duration:number)=>m.startedAt?Date.parse(m.startedAt):m.status==='completed'&&m.endedAt?Date.parse(m.endedAt)-duration:Date.parse(m.scheduledAt!);
 const players=(s:TournamentState,m:Match)=>new Set(s.teams.filter(t=>t.id===m.teamAId||t.id===m.teamBId).flatMap(t=>t.playerIds));
 export function getScheduleConflicts(s:TournamentState,matchId:string,courtId:string,scheduledAt:string, now?:string):string[] {
  const m=s.matches.find(x=>x.id===matchId); if(!m)return ['Partida não encontrada.'];
  const start=Date.parse(scheduledAt), duration=s.settings.matchMinutes*60000, rest=s.settings.restMinutes*60000; if(!Number.isFinite(start))return ['Horário inválido.'];
  const reference=now ? Date.parse(now) : Date.now();
  const p=players(s,m), errors=new Set<string>();
- for(const other of s.matches){if(other.id===matchId||!occupied(other))continue; const a=time(other), end=other.status==='live' ? Math.max(a+duration,reference+duration) : other.startedAt && other.endedAt?Date.parse(other.endedAt):a+duration; if(!Number.isFinite(a))continue;
+ for(const other of s.matches){if(other.id===matchId||!occupied(other))continue; const a=time(other,duration), end=other.status==='live' ? Math.max(a+duration,reference+duration) : other.endedAt?Date.parse(other.endedAt):a+duration; if(!Number.isFinite(a))continue;
   if(other.courtId===courtId&&start<end&&start+duration>a)errors.add('Quadra ocupada.');
   if([...players(s,other)].some(x=>p.has(x))&&start<end+rest&&start+duration+rest>a)errors.add('Jogador ocupado ou sem descanso.');
  }
@@ -22,7 +22,8 @@ export function scheduleMatches(state:TournamentState,now?:string):TournamentSta
  while(candidates.length){
   let best:{m:Match,courtId:string,at:number,score:number}|undefined;
   for(const m of candidates){
-   for(const court of s.courts){
+   const preferred=s.courts.filter(c=>c.priority===(m.kind==='repechage'?'repechage':'main'));
+   for(const court of preferred.length?preferred:s.courts){
     let at=base; let guard=0;
     while(getScheduleConflicts(s,m.id,court.id,new Date(at).toISOString(),new Date(reference).toISOString()).length&&guard++<20000)at+=60000;
     if(guard>=20000)continue;

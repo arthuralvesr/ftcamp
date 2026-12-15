@@ -57,13 +57,13 @@ export function progressTournament(state:TournamentState,categoryId:string):Tour
 }
 export function startMatch(state:TournamentState,matchId:string):TournamentState {
  const s=copy(state),m=s.matches.find(x=>x.id===matchId);
- if(!m||!['pending','scheduled'].includes(m.status)||!m.teamBId) throw new Error('Partida n?o pode ser iniciada.');
- if(!m.courtId||!s.courts.some(c=>c.id===m.courtId)) throw new Error('Selecione uma quadra v?lida.');
+ if(!m||!['pending','scheduled'].includes(m.status)||!m.teamBId) throw new Error('Partida não pode ser iniciada.');
+ if(!m.courtId||!s.courts.some(c=>c.id===m.courtId)) throw new Error('Selecione uma quadra válida.');
  const players=(game:Match)=>new Set(s.teams.filter(t=>t.id===game.teamAId||t.id===game.teamBId).flatMap(t=>t.playerIds));
  const participants=players(m);
  for(const live of s.matches.filter(x=>x.status==='live')) {
   if(live.courtId===m.courtId) throw new Error('Quadra ocupada por partida em andamento.');
-  if([...players(live)].some(p=>participants.has(p))) throw new Error('Jogador j? est? em partida em andamento.');
+  if([...players(live)].some(p=>participants.has(p))) throw new Error('Jogador já está em partida em andamento.');
  }
  m.status='live';m.startedAt=new Date().toISOString();return s;
 }
