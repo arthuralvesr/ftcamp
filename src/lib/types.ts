@@ -1,4 +1,4 @@
-﻿export interface Player { id:string; name:string }
+export interface Player { id:string; name:string; categoryIds?:string[] }
 export interface Category { id:string; name:string; color:string }
 export interface Team { id:string; categoryId:string; playerIds:[string,string]; seed:number|null; byeCount:number; eliminated:boolean }
 export interface Court { id:string; name:string; priority:'main'|'repechage' }

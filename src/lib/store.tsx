@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import type { TournamentState } from './types'
 import { createDemoState } from './demo'
 import { supabase } from './supabase'
+import { persistRegistrations } from './registration'
 
 type Store = { state: TournamentState; loading: boolean; error: string | null; isAdmin: boolean; isDemo: boolean; save: (next: TournamentState) => Promise<void>; signIn: (email: string, password: string) => Promise<void>; signOut: () => Promise<void> }
 const Context = createContext<Store | null>(null)
@@ -52,6 +53,7 @@ export function TournamentProvider({ children }: { children: ReactNode }) {
     return () => { subscription.unsubscribe(); void supabase?.removeChannel(channel) }
   }, [load, checkAdmin])
   const save = async (next: TournamentState) => {
+    next = persistRegistrations(next)
     if (!Number.isInteger(next.settings.matchMinutes) || next.settings.matchMinutes < 1 || !Number.isInteger(next.settings.restMinutes) || next.settings.restMinutes < 0) throw new Error('Informe duração positiva e descanso igual ou maior que zero, em minutos inteiros.')
     if (!next.settings.name.trim() || !next.settings.date || !next.settings.startTime) throw new Error('Preencha nome, data e horário do campeonato.')
     if (!supabase) { setState(next); return }

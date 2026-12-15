@@ -1,5 +1,7 @@
 # Campeonato
 
+Em Jogadores, marque as categorias de cada inscrição. A formação manual e o sorteio de duplas usam apenas os inscritos na categoria selecionada. As listas iniciais enviadas para este campeonato são reconhecidas pelo nome e as inscrições são gravadas no Supabase no próximo salvamento, sem duplicar os jogadores.
+
 Para executar: `npm install` e `npm run dev`. Portal público em `/` e administração em `/admin`. Para produção: `npm run build` e `npm start`. Simulação básica: `npx tsx scripts/simulate.ts`.
 
 O padrão é 20 minutos por partida e 20 de descanso. Quando restarem cinco duplas (ou três após exceções), a fase fica bloqueada: escolha os quatro semifinalistas (ou dois finalistas) no Chaveamento. Horários futuros são estimativas; horários fixados manualmente são preservados e podem exigir ajuste após atrasos.
