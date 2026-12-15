@@ -1,4 +1,4 @@
-import type { Match } from './types'
+import type { Match,TournamentState } from './types'
 const scheduledTime=(m:Match)=>Date.parse(m.startedAt||m.scheduledAt||'')||Infinity
 export function chronologicalMatches(a:Match,b:Match) {
  const diff=scheduledTime(a)-scheduledTime(b)
@@ -12,5 +12,12 @@ export function matchQueues(matches:Match[]) {
  }
 }
 export function courtScheduleMatches(matches:Match[],courtId:string) {
- return matches.filter(m=>!courtId||m.courtId===courtId).sort(chronologicalMatches)
+ const queue=matchQueues(matches.filter(m=>!courtId||m.courtId===courtId))
+ return [...queue.live,...queue.upcoming,...queue.completed]
+}
+export function courtAvailability(state:TournamentState) {
+ return state.courts.map(court=>{
+  const queue=matchQueues(state.matches.filter(m=>m.courtId===court.id))
+  return {court,free:queue.live.length===0,current:queue.live[0]||null,next:queue.upcoming[0]||null}
+ })
 }

@@ -1,5 +1,7 @@
 # Campeonato
 
+O Cronograma prioriza jogos ao vivo, depois os próximos e os encerrados. Os cartões de quadra indicam Livre agora apenas quando não há partida iniciada naquela quadra; também funcionam como filtro. As conexões do chaveamento usam cotovelos locais e vãos entre cartões, sem um trilho comum no topo.
+
 Em Partidas, use Iniciar para registrar o início real. O botão muda para Encerrar e abre um modal para revisar o placar ou escolher só a vencedora; o resultado final é gravado apenas ao Confirmar; os botões −1/+1 atualizam o placar ao vivo automaticamente. Desistência também pede a identificação da dupla e confirmação antes de eliminar alguém.
 
 O desenho do chaveamento inclui confrontos previstos com referências aos jogos de origem. A coluna seguinte de cada rodada mostra a repescagem: perdedora do Jogo 1 × perdedora do Jogo 2, seguindo a ordem das partidas. Quando houver quantidade ímpar, o BYE continua priorizando quem recebeu menos classificações automáticas e a simulação pode mudar.
