@@ -1,0 +1,21 @@
+# Campeonato
+
+Para executar: `npm install` e `npm run dev`. Portal público em `/` e administração em `/admin`. Para produção: `npm run build` e `npm start`. Simulação básica: `npx tsx scripts/simulate.ts`.
+
+O padrão é 20 minutos por partida e 20 de descanso. Quando restarem cinco duplas (ou três após exceções), a fase fica bloqueada: escolha os quatro semifinalistas (ou dois finalistas) no Chaveamento. Horários futuros são estimativas; horários fixados manualmente são preservados e podem exigir ajuste após atrasos.
+
+Sem configuração do Supabase, a aplicação abre uma demonstração editável em memória; os dados desaparecem ao recarregar a página.
+
+## Supabase
+
+Crie um projeto Supabase e aplique `supabase/migrations/20261214000000_tournament.sql` no editor SQL ou com `supabase db push`. Copie `.env.example` para `.env.local` e preencha a URL do projeto e a chave pública anon. Nunca coloque a service role no navegador ou em variáveis `NEXT_PUBLIC`.
+
+Desative **Allow new users to sign up** nas configurações de autenticação. Crie um usuário de email e senha no painel Authentication e, no editor SQL, conceda acesso administrativo usando o UUID desse usuário:
+
+```sql
+insert into public.admins (user_id) values ('UUID-DO-USUARIO');
+```
+
+A leitura é pública; somente usuários listados em `admins` podem salvar por meio da função transacional. O primeiro administrador pode salvar o estado inicial. Alterações simultâneas são rejeitadas por revisão; recarregue antes de tentar novamente. Realtime acompanha alterações no campeonato.
+
+Para implantar na Vercel, configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` nas variáveis do projeto e publique a aplicação Next.js. Configure também as URLs de autenticação permitidas no Supabase para o domínio implantado.
