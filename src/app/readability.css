@@ -1,0 +1,81 @@
+/* Interface clara com tipografia e áreas de toque adequadas ao celular. */
+html{font-size:16px;color-scheme:light}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}
+h1{font-size:32px;line-height:1.2}h2{font-size:23px;line-height:1.3}h3{font-size:18px;line-height:1.35}p{font-size:15px}
+input,select,textarea{font-size:16px;line-height:1.4;min-height:46px}
+.muted{font-size:14px;line-height:1.6;color:var(--muted)}
+.btn{font-size:14px;min-height:46px;padding:12px 18px;line-height:1.35}
+.badge{font-size:12px;line-height:1.4;white-space:normal;text-align:center;padding:7px 11px}
+.nav-label{font-size:12px}.nav button,.nav a{font-size:14px;min-height:46px}.top .muted{font-size:14px}
+.top .btn{width:44px;height:44px;min-height:44px}.dialog-close{width:40px;height:40px}
+.headline p{font-size:14px;margin-top:8px}.tabs button{font-size:15px;min-height:46px}
+.card{border-radius:22px}.row{font-size:15px;align-items:center;gap:14px}
+.section-head{align-items:center}.form{align-items:center}.stack>label>span{font-size:14px}
+.feed-toolbar{font-size:14px}.feed-title{font-size:22px}.feed-search input{font-size:16px}
+.feed-filters button{font-size:14px;padding:11px 17px;min-height:44px}.feed-filters button span{font-size:12px}
+.feed-group-title strong{font-size:16px}.feed-group-title small{font-size:13px;line-height:1.5}.group-count{font-size:13px;min-width:29px;height:29px}
+.match-list-row{gap:18px;padding:19px 21px;min-height:132px;border-radius:20px}
+.match-time{width:66px;font-size:15px}.match-time small{font-size:12px;line-height:1.4;letter-spacing:0}
+.match-pair>span{font-size:16px;line-height:1.45}.match-pair>small{font-size:13px;line-height:1.55}
+.match-points b{font-size:29px}.feed-empty h3{font-size:19px}.feed-empty p{font-size:14px}
+.next-round>.muted{font-size:14px}.next-round h2{font-size:21px}.projection-index{font-size:12px;letter-spacing:.02em}.projection-card>div{font-size:14px;gap:14px}
+.editor-match-label{font-size:15px}.editor-side{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:10px;padding:18px 0}
+.editor-side>strong{font-size:16px;line-height:1.5;overflow-wrap:normal;word-break:normal}
+.editor-side:has(.live-score-control)>strong{grid-column:2/4}
+.side-code{font-size:13px;width:29px;height:29px}
+.live-score-control{grid-column:2/4;justify-self:start;gap:9px;margin-top:4px}
+.live-score-control>input{font-size:28px;width:66px;min-height:48px}
+.point-step{width:49px;min-height:48px;font-size:14px;gap:3px}.point-step svg{width:18px;height:18px}
+.match-arrangement summary,.match-preparation summary{font-size:15px;min-height:40px;align-items:center;line-height:1.5}
+.match-arrangement .form>*{font-size:16px}.match-arrangement p,.match-location{font-size:14px;line-height:1.55}
+.match-lifecycle-actions .btn{font-size:15px;min-height:48px}.pair-adjustment>strong{font-size:14px}.pair-adjustment select{font-size:16px;max-width:100%}
+.registration-options label{font-size:14px}.registration-options{gap:15px}.registration-options input{width:20px;height:20px;min-height:20px}
+.confirmation-dialog p{font-size:15px}.dialog-mode>button{font-size:14px;min-height:44px}
+.dialog-score-grid label>span{font-size:13px}.dialog-score-grid strong{font-size:15px;line-height:1.5;min-height:46px}
+.dialog-score-grid input{font-size:36px}.dialog-validation{font-size:14px}.dialog-team-options small{font-size:13px}.dialog-team-options strong{font-size:15px}
+.dialog-result-preview{font-size:15px;align-items:flex-start}.dialog-footer .btn{font-size:15px;min-height:48px}
+.floating-toast{font-size:15px;line-height:1.5}.entrant-list>span{font-size:14px;padding:10px 14px}
+.bracket-stage-heading{width:310px;min-height:62px}.bracket-stage-heading>strong{font-size:18px;line-height:1.25}.bracket-stage-heading>small{font-size:13px;line-height:1.4}
+.bracket-stage-heading.column-repechage{border-bottom-color:#a76b1b66}.column-repechage>strong{color:#82500b}
+.bracket-node{width:310px;height:140px;min-height:140px;padding:12px 15px;background:var(--card);border-radius:17px}
+.bracket-node-label{font-size:12px;line-height:1.4;margin-bottom:8px;height:21px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bracket-team,.bracket-predicted .bracket-team{font-size:14px;line-height:1.4;min-height:38px;gap:12px}
+.bracket-team>span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bracket-team>b,.bracket-predicted .bracket-team>b{font-size:18px;min-width:22px}
+.bracket-predicted{background:#f8fbf2;border-color:#7c9b46}.bracket-repechage{border-color:#b27b31}.bracket-repechage .bracket-node-label,.bracket-predicted.bracket-repechage .bracket-node-label strong{color:#82500b}
+.bracket-legend{font-size:13px;line-height:1.5;gap:16px}.bracket-placeholder p{font-size:14px}
+.queue-section+.queue-section{margin-top:30px;padding-top:25px;border-top:1px solid var(--line)}
+.queue-heading{display:flex;align-items:center;gap:10px}.queue-heading h2{font-size:21px;margin:0}.queue-heading>svg{color:var(--accent)}
+.queue-heading>span{display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--surface);color:var(--accent);font-size:14px;font-weight:600}
+.queue-empty{background:var(--card);border:1px dashed var(--line);border-radius:17px;padding:19px;font-size:14px;margin:17px 0 0;color:var(--muted)}
+.match-queue .match-editors{margin-top:18px}.completed-matches{margin-top:30px}.completed-matches summary{font-size:15px;gap:12px}.completed-matches summary>.badge{margin-left:auto}
+.upcoming-round{margin-top:22px}.upcoming-round>h3{font-size:17px;font-weight:600;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.match-preparation{margin-top:30px}.completed-matches .round-group-content{padding:20px}.completed-matches .round-group-content>.match-editors{margin-top:0}
+.court-filter{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}.court-filter button{font-size:15px;min-height:46px;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted)}
+.court-filter button.selected{background:var(--lime);border-color:#a3c866;color:#20340c;font-weight:600}
+.schedule-meta{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;margin-bottom:16px}
+.schedule-list{display:grid;gap:12px}.schedule-row{display:flex;align-items:flex-start;gap:22px;padding:22px;border:1px solid var(--line);border-radius:21px;background:var(--card)}
+.schedule-live{border-color:#88ad4a;background:#fafff4}.schedule-time{width:87px;flex-shrink:0;text-align:center;padding-top:4px}.schedule-time>strong{font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}.schedule-time>span{display:block;color:var(--muted);font-size:13px;margin-top:7px}.schedule-live .schedule-time>span{color:var(--accent);font-weight:600}
+.schedule-game{min-width:0;flex:1}.schedule-labels{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;font-size:13px;color:var(--muted)}
+.category-label{display:inline-block;border:1px solid;border-left-width:4px;border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600;color:var(--text)}
+.schedule-team{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:5px 0}.schedule-team>strong{font-size:16px;font-weight:500;line-height:1.5}.schedule-team>b{font-size:24px;min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+.schedule-game>p{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+@media(max-width:800px){
+ .content{padding-left:16px;padding-right:16px}.headline h1{font-size:28px}.headline p{font-size:14px}
+ .top .muted{font-size:13px}.public-championship-name{font-size:16px;max-width:270px;white-space:normal;line-height:1.3}
+ .tabs button{font-size:15px;padding:12px 22px}.feed-title{font-size:22px}.feed-toolbar{font-size:14px}
+ .feed-search input{font-size:16px}.feed-filters{gap:8px}.feed-filters button{font-size:14px;padding:10px 15px}.feed-group-title strong{font-size:16px}.feed-group-title small{font-size:13px}
+ .match-list-row{padding:18px 14px;gap:13px}.match-time{width:60px;font-size:14px}.match-time small{font-size:12px}
+ .match-pair>span{font-size:15px;line-height:1.5;gap:7px}.match-pair>small{font-size:12px;line-height:1.5;padding-left:0;margin-top:3px}.match-points b{font-size:27px}
+ .team-dot{width:14px;height:14px}.team-dot:after{inset:4px}.badge,.section-head>.badge{font-size:12px}
+ .editor-side>strong{font-size:15px}.editor-side>.side-code{font-size:13px;width:28px;height:28px}.live-score-control>input{font-size:28px;width:64px}
+ .point-step{font-size:14px;min-height:48px;width:48px}.point-step svg{width:18px}.match-editor{padding:21px 18px}.editor-side{gap:10px}
+ .match-lifecycle-actions .btn{font-size:15px;padding-left:12px;padding-right:12px}.match-location{font-size:14px}
+ .next-round>.muted{font-size:14px}.next-round>.section-head .badge{font-size:12px}.next-round h2{font-size:21px}
+ .bottom-nav{padding:9px 10px calc(9px + env(safe-area-inset-bottom));gap:5px}.bottom-nav button{font-size:12px;min-height:57px;min-width:90px;gap:7px}.bottom-nav button svg{width:23px;height:23px}
+ .admin-app .bottom-nav button{min-width:92px}.content{padding-bottom:calc(120px + env(safe-area-inset-bottom))}.floating-toast{font-size:14px;bottom:calc(102px + env(safe-area-inset-bottom))}
+ .schedule-row{padding:17px 14px;gap:14px}.schedule-time{width:70px}.schedule-time>strong{font-size:18px}.schedule-time>span{font-size:12px}
+ .schedule-labels{gap:8px;margin-bottom:10px;font-size:13px}.schedule-team>strong{font-size:15px}.schedule-game>p{font-size:12px}.court-filter{gap:8px}.court-filter button{font-size:14px;padding:10px 15px}
+ .completed-matches summary{padding:17px 15px;flex-wrap:wrap}.completed-matches summary>.badge{font-size:12px}.completed-matches .round-group-content{padding:14px 10px}
+ .dialog-heading h2{font-size:23px}.dialog-score-grid strong{font-size:14px}.dialog-footer>.btn{font-size:15px}.match-arrangement .form>*{min-width:100%;font-size:16px}
+}
