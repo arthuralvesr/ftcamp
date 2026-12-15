@@ -46,7 +46,7 @@ export function progressTournament(state:TournamentState,categoryId:string):Tour
   const main=games.filter(m=>m.kind==='main'); const rep=games.filter(m=>m.kind==='repechage');
   if(!rep.length){
    const losers=main.filter(m=>m.teamBId && m.winnerId).map(m=>s.teams.find(t=>t.id===(m.winnerId===m.teamAId?m.teamBId:m.teamAId))!).filter(t=>t&&!t.eliminated);
-   if(losers.length){pairs(s,r,losers,'repechage'); return s;}
+   if(losers.length){pairs(s,r,losers,'repechage',undefined,true); return s;}
   }
   for(const m of s.matches.filter(m=>m.roundId===r.id&&m.kind==='repechage'&&m.teamBId)) {const loser=m.winnerId===m.teamAId?m.teamBId:m.teamAId; const t=s.teams.find(t=>t.id===loser); if(t)t.eliminated=true;}
  } else if(r.kind==='semifinal') {

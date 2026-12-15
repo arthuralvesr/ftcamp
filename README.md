@@ -1,5 +1,7 @@
 # Campeonato
 
+O desenho do chaveamento inclui confrontos previstos com referências aos jogos de origem. A faixa inferior mostra a repescagem: perdedora do Jogo 1 × perdedora do Jogo 2, seguindo a ordem das partidas. Quando houver quantidade ímpar, o BYE continua priorizando quem recebeu menos classificações automáticas e a simulação pode mudar.
+
 No celular, o portal público usa navegação inferior com Visão geral, Chaveamento e Cronograma; a administração é acessada diretamente por `/admin`. Depois do sorteio inicial, a rodada seguinte intercala vencedoras da chave principal e da repescagem na ordem dos jogos (Jogo 1 × Repescagem 1). BYEs, desistências e decisões manuais podem alterar a previsão; nesses casos ela é sinalizada como provisória.
 
 Resultados são lançados somente em Partidas: placar final, vitória de A/B sem placar ou desistência. O Chaveamento é apenas visual. O agendamento automático usa quadras com prioridade Principal para a chave principal e prioridade Repescagem para repescagens; em Partidas, Quadra e horário permite qualquer troca manual. O padrão é principal nas quadras 1/2 e repescagem na 3.
